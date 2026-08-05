@@ -1,5 +1,12 @@
-import { obterAccessToken } from "./auth.js";
+import { apiFetch } from "./api.js";
+import { obterAccessToken, obterUsuarioId } from "./auth.js";
 
+// if (obterAccessToken() === null) {
+//   alert("Você não está logado. Redirecionando para a página de login.");
+//   window.location.href = "index.html";
+// }
+
+const userNameElement = document.getElementById("user-name");
 const form = document.getElementById("chamados-form");
 const cardContainer = document.getElementById("chamados");
 const buttonPrioridadeAlta = document.getElementById("alta");
@@ -12,6 +19,22 @@ const buttonProgressoEmAndamento = document.getElementById("em-andamento");
 const buttonProgressoConcluido = document.getElementById("concluido");
 const searchInput = document.getElementById("search-input");
 
+const usuario = async () => {
+  const userData = await apiFetch(`/usuarios/${obterUsuarioId()}`, {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${obterAccessToken()}`,
+    },
+  });
+  const data = await userData.json();
+  return data;
+};
+
+const usuarioDados = await usuario();
+userNameElement.textContent = usuarioDados.nome;
+
+// console.log(await usuario());
+
 let filteredData;
 
 const filtros = {
@@ -20,19 +43,23 @@ const filtros = {
   pesquisa: "",
 };
 
-const token = obterAccessToken();
+async function getData() {
+  const response = await apiFetch("/chamados", {
+    method: "GET",
+    headers: {
+      authorization: `Bearer ${obterAccessToken()}`,
+    },
+  });
 
+  const data = await response.json();
 
-
-
-
-let storedData = JSON.parse(localStorage.getItem("chamado")) || [];
+  return data;
+}
 aplicarFiltros();
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   const formData = {
-    solicitante: document.getElementById("solicitante").value.trim(),
     titulo: document.getElementById("titulo").value.trim(),
     descricao: document.getElementById("descricao").value.trim(),
     prioridade: document.getElementById("prioridade").value,
@@ -40,19 +67,37 @@ form.addEventListener("submit", (event) => {
     id: Date.now(),
   };
 
-  if (!formData.solicitante || !formData.titulo || !formData.descricao) {
+  if (!formData.titulo || !formData.descricao) {
     alert("Por favor, preencha todos os campos obrigatórios.");
     return;
   }
 
-  storedData.push(formData);
-  localStorage.setItem("chamado", JSON.stringify(storedData));
+  try {
+    const response = async () => {
+      await apiFetch("/chamados", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          authorization: `Bearer ${obterAccessToken()}`,
+        },
+        body: JSON.stringify(formData),
+      });
+    };
+    response();
+  } catch (error) {
+    console.error("Erro ao enviar os dados:", error);
+    alert("Ocorreu um erro ao enviar os dados. Por favor, tente novamente.");
+  }
+
   aplicarFiltros();
   form.reset();
 });
 
-function aplicarFiltros() {
-  filteredData = storedData.filter((item) => {
+async function aplicarFiltros() {
+  filteredData = await getData();
+  console.log("Dados obtidos do backend:", filteredData);
+  filteredData = filteredData.filter((item) => {
+    console.log(item, item.prioridade, item.progresso, item.titulo);
     return (
       (filtros.prioridade === "todas" ||
         item.prioridade === filtros.prioridade) &&
@@ -61,6 +106,7 @@ function aplicarFiltros() {
         item.titulo.toLowerCase().includes(filtros.pesquisa.toLowerCase()))
     );
   });
+  console.log("Dados filtrados:", filteredData);
   renderCards(filteredData);
 }
 
@@ -129,9 +175,13 @@ buttonProgressoConcluido.addEventListener("click", () => {
   ativarBotaoStatus(buttonProgressoConcluido);
 });
 
-function removerChamado(id) {
-  storedData = storedData.filter((item) => item.id !== id);
-  localStorage.setItem("chamado", JSON.stringify(storedData));
+async function removerChamado(id) {
+  await apiFetch(`/chamados/${id}`, {
+    method: "DELETE",
+    headers: {
+      authorization: `Bearer ${obterAccessToken()}`,
+    },
+  });
   aplicarFiltros();
 }
 
@@ -164,7 +214,7 @@ function renderCards(data) {
 
     // Solicitante do chamado
     const solicitante = document.createElement("h4");
-    solicitante.textContent = `${item.solicitante}`;
+    solicitante.textContent = `${usuarioDados.nome}`;
     solicitante.classList.add("chamado-solicitante");
     card.appendChild(solicitante);
 
@@ -224,14 +274,21 @@ function renderCards(data) {
       prioridade.appendChild(span);
     }
 
-    mudarStatusButton.addEventListener("click", () => {
+    mudarStatusButton.addEventListener("click", async () => {
       if (item.progresso === "pendente") {
         item.progresso = "em-andamento";
       } else if (item.progresso === "em-andamento") {
         item.progresso = "concluido";
       }
-      localStorage.setItem("chamado", JSON.stringify(storedData));
 
+      const editar = await apiFetch(`/chamados/${item.id}`, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          authorization: `Bearer ${obterAccessToken()}`,
+        },
+        body: JSON.stringify({ id: item.id, progresso: item.progresso }),
+      });
       aplicarFiltros();
     });
 

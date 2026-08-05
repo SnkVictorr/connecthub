@@ -1,11 +1,21 @@
-export function salvarAccessToken(token) {
+function salvarAccessToken(token, usuarioId) {
   localStorage.setItem("accessToken", token);
+  localStorage.setItem("usuarioId", usuarioId);
 }
-
-export function obterAccessToken() {
+function obterAccessToken() {
   return localStorage.getItem("accessToken");
 }
-
-export function removerAccessToken() {
-  localStorage.removeItem("accessToken");
+function obterUsuarioId() {
+  return localStorage.getItem("usuarioId");
 }
+function removerAccessToken() {
+  localStorage.removeItem("accessToken");
+  localStorage.removeItem("usuarioId");
+}
+
+export {
+  salvarAccessToken,
+  obterAccessToken,
+  obterUsuarioId,
+  removerAccessToken,
+};

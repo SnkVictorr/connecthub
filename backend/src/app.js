@@ -13,6 +13,8 @@ const usuarioRoutes = require("./routes/usuarioRoutes");
 
 const authRoutes = require("./routes/authRoutes");
 
+const chamadoRoutes = require("./routes/chamadoRoutes");
+
 const errorMiddleware = require("./middlewares/errorMiddleware");
 
 const requestLogger = require("./middlewares/requestLoggerMiddleware");
@@ -39,7 +41,9 @@ app.use(
 // app.set("trust proxy", 1);
 
 app.use(requestLogger);
-app.use(apiLimiter);
+
+// // API LIMITER
+// app.use(apiLimiter);
 
 // Middleware para analisar o corpo da requisição como JSON. Ele converte o corpo da requisição em um objeto JavaScript acessível através de req.body.
 app.use(express.json());
@@ -50,6 +54,8 @@ app.use(cookieParser());
 app.use("/usuarios", usuarioRoutes);
 
 app.use("/auth", authRoutes);
+
+app.use("/chamados", chamadoRoutes);
 
 // Middleware de erro deve ser registrado após todas as rotas e middlewares. Ele captura qualquer erro que ocorra durante o processamento das requisições e envia uma resposta de erro apropriada para o cliente.
 app.use(errorMiddleware);

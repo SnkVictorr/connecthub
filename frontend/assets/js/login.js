@@ -1,3 +1,22 @@
+import {
+  obterAccessToken,
+  salvarAccessToken,
+  removerAccessToken,
+} from "./auth.js";
+
+// addEventListener("DOMContentLoaded", () => {
+//   console.log("Verificando se o usuário já está logado...");
+//   if (obterAccessToken()) {
+//     alert("Você já está logado. Redirecionando para a página de chamados.");
+//     window.location.href = "chamados.html";
+//   }
+// });
+
+if (obterAccessToken() !== null) {
+  alert("Você já está logado. Redirecionando para a página de chamados.");
+  window.location.href = "chamados.html";
+}
+
 const loginForm = document.getElementById("form-login");
 
 loginForm.addEventListener("submit", async (event) => {
@@ -21,10 +40,13 @@ loginForm.addEventListener("submit", async (event) => {
       },
       body: JSON.stringify(formData),
     });
+    const resultadoData = await resultado.json();
 
     if (resultado.ok) {
+      salvarAccessToken(resultadoData.accessToken, resultadoData.usuarioId);
       alert("Login realizado com sucesso!");
-      // window.location.href = "index.html";
+      // Redirecionar para a página de chamados
+      window.location.href = "chamados.html";
     } else {
       const errorData = await resultado.json();
       alert(`Erro ao fazer login: ${errorData.message}`);

@@ -38,6 +38,8 @@ const deletar = async (id) => {
   return await usuarioRepository.deletar(id);
 };
 
+
+
 module.exports = {
   listar,
   criar,

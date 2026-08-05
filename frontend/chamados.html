@@ -16,12 +16,16 @@
   <body>
     <header class="header">
       <h1 class="logo">EasyDesk</h1>
+      <div class="user-info">
+        <span class="user-name" id="user-name"></span>
+      <a href="#" id="logout-button" class="logout-button">Sair</a>
+      </div>
     </header>
     <main>
       <section class="chamado-section">
         <h2 class="title">Abrir Chamado</h2>
         <form id="chamados-form" class="chamado-form">
-          <label for="solicitante">Solicitante:</label>
+          <!-- <label for="solicitante">Solicitante:</label>
           <input
             placeholder="Ex.: João da Silva"
             class="chamado-input"
@@ -31,7 +35,7 @@
             required
             minlength="3"
             maxlength="50"
-          />
+          /> -->
 
           <label for="prioridade">Prioridade:</label>
           <select
@@ -155,6 +159,7 @@
         </div>
       </section>
     </main>
-    <script src="assets/js/script.js"></script>
+    <script type="module" src="assets/js/script.js"></script>
+    <script type="module" src="assets/js/logout.js"></script>
   </body>
 </html>

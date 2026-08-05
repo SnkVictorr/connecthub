@@ -7,8 +7,6 @@ const authController = require("../controllers/authController");
 const validateMiddleware = require("../middlewares/validateMiddleware");
 const authSchema = require("../schemas/authSchema");
 
-const authMiddleware = require("../middlewares/authMiddleware");
-
 const loginLimiter = require("../middlewares/rateLimitMiddleware").loginLimiter;
 
 router.post(
@@ -20,6 +18,6 @@ router.post(
 
 router.post("/refresh", authController.refreshToken);
 
-router.post("/logout", authMiddleware, authController.logout);
+router.post("/logout", authController.logout);
 
 module.exports = router;

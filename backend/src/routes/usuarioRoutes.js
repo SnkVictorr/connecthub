@@ -25,7 +25,6 @@ router.get("/", authorizeMiddleware("admin"), usuarioController.listar);
 router.get(
   "/:id",
   validateMiddleware(usuarioSchema.buscarPorIdSchema, "params"),
-  authorizeMiddleware("admin"),
   usuarioController.buscarPorId,
 );
 

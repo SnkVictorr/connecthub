@@ -17,6 +17,7 @@ const auth = (req, res, next) => {
 
     // Se o token for válido, o payload (informações do usuário) é adicionado ao objeto req, permitindo que as rotas subsequentes acessem essas informações.
     req.usuario = payload;
+    console.log("Usuário autenticado:", req.usuario);
 
     next();
   } catch {

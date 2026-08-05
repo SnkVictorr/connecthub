@@ -42,7 +42,7 @@ const login = async (email, senha) => {
 
   await authRepository.salvarRefreshToken(usuario.id, refreshToken);
 
-  return { accesstoken, refreshToken };
+  return { accesstoken, refreshToken, usuarioId: usuario.id };
 };
 
 const novoAccessToken = async (refreshToken) => {

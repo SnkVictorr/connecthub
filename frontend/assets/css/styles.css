@@ -36,12 +36,38 @@ body {
   padding: 1rem 2rem;
   background-color: var(--secondary-color);
   position: fixed;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   top: 0;
   left: 0;
   right: 0;
   width: 100%;
   z-index: 1;
   border-bottom: 0.1rem solid var(--border-color);
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
+}
+
+.user-name {
+  font-weight: bold;
+  font-size: 14px;
+  color: #23da26;
+}
+
+.logout-button {
+  font-weight: bold;
+  font-size: 12px;
+  color: rgb(168, 0, 0);
+  cursor: pointer;
+  transition: var(--transition);
+
+
 }
 
 .logo {
