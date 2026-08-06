@@ -72,7 +72,7 @@ const deletar = asyncHandler(async (req, res) => {
 module.exports = {
   listar,
   criar,
-  // login,
+
   buscarPorId,
   buscarPorEmail,
   atualizar,

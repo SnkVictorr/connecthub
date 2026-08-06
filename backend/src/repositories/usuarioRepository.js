@@ -4,7 +4,9 @@ const db = require("../config/database");
 
 const listar = async () => {
   // Usa desestruturacao para pegar o primeiro elemento do array, que é o resultado da query
-  const [usuarios] = await db.query("SELECT id, nome, email, role FROM usuarios");
+  const [usuarios] = await db.query(
+    "SELECT id, nome, email, role FROM usuarios",
+  );
 
   return usuarios;
 };
@@ -28,21 +30,20 @@ const buscarPorEmail = async (email) => {
 };
 
 const buscarPorId = async (id) => {
-  const [usuarios] = await db.query("SELECT id, nome, email, role FROM usuarios WHERE id = ?", [
-    id,
-  ]);
+  const [usuarios] = await db.query(
+    "SELECT id, nome, email, role FROM usuarios WHERE id = ?",
+    [id],
+  );
   return usuarios[0];
 };
 
 const atualizar = async (id, usuario) => {
-  const { nome, email, senha } = usuario;
-
-  const [resultado] = await db.query(
-    `UPDATE usuarios SET nome = ?, email = ?, senha = ? WHERE id = ?`,
-    [nome, email, senha, id],
-  );
-
-  return resultado.affectedRows > 0; // Retorna true se algum registro foi atualizado, false caso contrário
+  // const { nome, email, senha } = usuario;
+  // const [resultado] = await db.query(
+  //   `UPDATE usuarios SET nome = ?, email = ?, senha = ? WHERE id = ?`,
+  //   [nome, email, senha, id],
+  // );
+  // return resultado.affectedRows > 0; // Retorna true se algum registro foi atualizado, false caso contrário
 };
 
 const deletar = async (id) => {

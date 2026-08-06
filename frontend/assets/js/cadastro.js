@@ -41,13 +41,13 @@ form.addEventListener("submit", async (event) => {
       },
       body: JSON.stringify(formData),
     });
-    console.log("Resultado do fetch:", await resultado.json());
+    const responseData = await resultado.json();
+    console.log("Resultado do fetch:", responseData);
     if (resultado.ok) {
       alert("Cadastro realizado com sucesso!");
       window.location.href = "index.html";
     } else {
-      const errorData = await resultado.json();
-      alert(`Erro ao cadastrar: ${errorData.message}`);
+      alert(`Erro ao cadastrar: ${responseData.message}`);
     }
   } catch (error) {
     console.error("Erro ao enviar os dados:", error);

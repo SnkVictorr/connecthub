@@ -16,7 +16,7 @@ const apiLimiter = rateLimit({
 
 const loginLimiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutos
-  max: 5, // Limite de 5 requisições por IP,
+  max: 30, // Limite de 30 requisições por IP,
   message: {
     message: "Muitas tentativas de login. Por favor tente novamente mais tarde.",
   },

@@ -12,9 +12,10 @@ app.listen(8080, () => {
 // //   console.log("servidor rodando na porta 3000")
 // // })
 
-// app.get("/", (req, res) => {
-//   res.send("servidor funcionando");
-// });
+app.get("/", (req, res) => {
+  res.send("servidor funcionando");
+});
+
 
 // app.get("/sobre", (req, res) => {
 //   res.send("sobre a empresa");

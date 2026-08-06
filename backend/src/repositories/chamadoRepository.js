@@ -30,11 +30,11 @@ const buscarPorPesquisa = async (usuarioId, pesquisa) => {
   return chamados;
 };
 
-const atualizarChamado = async (chamadoId, progresso) => {
+const atualizarChamado = async (chamadoId, usuarioId, progresso) => {
   console.log("progressso", progresso);
   const [resultado] = await db.query(
-    "UPDATE chamados SET progresso = ? WHERE id = ?",
-    [progresso, chamadoId],
+    "UPDATE chamados SET progresso = ? WHERE id = ? AND usuario_id = ?",
+    [progresso, chamadoId, usuarioId],
   );
   return resultado.affectedRows > 0;
 };

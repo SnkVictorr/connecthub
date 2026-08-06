@@ -36,7 +36,7 @@ const login = async (email, senha) => {
     },
     process.env.JWT_REFRESH_SECRET,
     {
-      expiresIn: process.env.JWT_REFRESH_EXPIRES_IN,
+      expiresIn: 7 * 24 * 60 * 60,
     },
   );
 
@@ -46,11 +46,12 @@ const login = async (email, senha) => {
 };
 
 const novoAccessToken = async (refreshToken) => {
+  console.log("Solicitando novo access token com refresh token:", refreshToken);
   const usuario =
     await authRepository.buscarUsuarioPorRefreshToken(refreshToken);
 
   if (!usuario) {
-    throw new AppError("REFRESH_TOKEN_INVALIDO", 401);
+    throw new AppError("REFRESH_TOKEN_INVALIDO, USUARIO NAO ENCONTRAOD", 401);
   }
 
   const tokenExpirado = jwt.verify(
@@ -58,25 +59,21 @@ const novoAccessToken = async (refreshToken) => {
     process.env.JWT_REFRESH_SECRET,
     (err) => {
       if (err) {
-        throw new AppError("REFRESH_TOKEN_INVALIDO", 401);
+        throw new AppError("REFRESH_TOKEN_INVALIDO, TOKEN EXPIRADO", 401);
       }
     },
   );
-
-  await authRepository.deletarRefreshToken(refreshToken);
-
+  console.log("Refresh token válido. Gerando novo access token para o usuário:", usuario);
   const novoRefreshToken = jwt.sign(
     {
       id: usuario.usuario_id,
     },
     process.env.JWT_REFRESH_SECRET,
     {
-      expiresIn: process.env.JWT_REFRESH_EXPIRES_IN,
+      expiresIn: 7 * 24 * 60 * 60,
     },
   );
-
-  await authRepository.salvarRefreshToken(usuario.usuario_id, novoRefreshToken);
-
+  
   const accessToken = jwt.sign(
     {
       id: usuario.usuario_id,
@@ -86,8 +83,20 @@ const novoAccessToken = async (refreshToken) => {
     { expiresIn: process.env.JWT_EXPIRES_IN },
   );
 
+  const novoRefreshSalvo = await authRepository.salvarRefreshToken(
+    usuario.usuario_id,
+    novoRefreshToken,
+  );
+
+  if (!novoRefreshSalvo) {
+    throw new AppError("ERRO AO SALVAR NOVO REFRESH TOKEN", 500);
+  }
+  console.log("novo refresh token salvo com sucesso:", novoRefreshToken);
+
+  // await authRepository.deletarRefreshToken(refreshToken);
+
   // return { accesstoken };
-  return { accessToken, novoRefreshToken };
+  return { accessToken, novoRefreshToken, usuarioId: usuario.usuario_id };
 };
 
 const logout = async (refreshToken) => {

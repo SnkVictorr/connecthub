@@ -1,13 +1,22 @@
 import { logout } from "./logout.js";
-import { removerAccessToken, salvarAccessToken } from "./auth.js";
+import {
+  removerAccessToken,
+  salvarAccessToken,
+  obterAccessToken,
+} from "./auth.js";
 export async function apiFetch(url, options = {}) {
   const BaseUrl = `http://localhost:8080`;
+  console.log("Opções da requisição:", options);
+  const headers = {
+    "Content-Type": "application/json",
+    Authorization: `Bearer ${obterAccessToken()}`,
+    ...(options.headers || {}),
+  };
   let response = await fetch(BaseUrl + url, {
     ...options,
     credentials: "include",
+    headers,
   });
-  console.log("Resposta da requisição:", response);
-  console.log("BaseUrl da requisição:", BaseUrl);
 
   if (response.status === 401) {
     console.log("Token expirado. Tentando atualizar o token...");
@@ -18,13 +27,10 @@ export async function apiFetch(url, options = {}) {
     console.log("Resposta da requisição de refresh:", refresh);
     if (refresh.ok) {
       const data = await refresh.json();
-      const headers = { ...options.headers };
-
       if (data.accessToken) {
         headers["Authorization"] = `Bearer ${data.accessToken}`;
-        headers["Content-Type"] = "application/json";
+        salvarAccessToken(data.accessToken, data.usuarioId);
       }
-      salvarAccessToken(data.accessToken, data.usuarioId);
 
       response = await fetch(`${BaseUrl}${url}`, {
         ...options,
@@ -35,7 +41,7 @@ export async function apiFetch(url, options = {}) {
     } else {
       console.log("Falha ao atualizar o token. Redirecionando para login...");
       removerAccessToken();
-      // window.location.href = "/frontend/index.html";
+      window.location.href = "/frontend/index.html";
     }
   }
 

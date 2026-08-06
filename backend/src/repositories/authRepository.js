@@ -1,7 +1,7 @@
 const db = require("../config/database");
 
 const salvarRefreshToken = async (usuarioId, refreshToken) => {
-  await db.query(
+  const [resultado] = await db.query(
     "INSERT INTO refresh_tokens (usuario_id, token, expira_em) VALUES (?, ?, ?)",
     [
       usuarioId,
@@ -9,6 +9,8 @@ const salvarRefreshToken = async (usuarioId, refreshToken) => {
       new Date(Date.now() + 7 * 24 * 60 * 60 * 1000), // 7 dias
     ],
   );
+
+  return resultado.affectedRows > 0;
 };
 
 const buscarUsuarioPorRefreshToken = async (refreshToken) => {

@@ -30,14 +30,9 @@ const criarChamado = async (
 
   return chamadoId;
 };
-async function atualizarChamado(id, progresso) {
-  await chamadoRepository.atualizarChamado(id, progresso);
-
-  return {
-    mensagem: "Chamado atualizado.",
-  };
+async function atualizarChamado(id, usuarioId, progresso) {
+  return await chamadoRepository.atualizarChamado(id, usuarioId, progresso);
 }
-
 async function deletarChamado(chamadoId, usuarioId) {
   const rows = await chamadoRepository.deletarChamado(chamadoId, usuarioId);
 

@@ -4,18 +4,18 @@ import {
   removerAccessToken,
 } from "./auth.js";
 
-// addEventListener("DOMContentLoaded", () => {
-//   console.log("Verificando se o usuário já está logado...");
-//   if (obterAccessToken()) {
-//     alert("Você já está logado. Redirecionando para a página de chamados.");
-//     window.location.href = "chamados.html";
-//   }
-// });
+addEventListener("DOMContentLoaded", () => {
+  console.log("Verificando se o usuário já está logado...");
+  if (obterAccessToken()) {
+    alert("Você já está logado. Redirecionando para a página de chamados.");
+    window.location.href = "chamados.html";
+  }
+});
 
-if (obterAccessToken() !== null) {
-  alert("Você já está logado. Redirecionando para a página de chamados.");
-  window.location.href = "chamados.html";
-}
+// if (obterAccessToken() !== null) {
+//   alert("Você já está logado. Redirecionando para a página de chamados.");
+//   window.location.href = "chamados.html";
+// }
 
 const loginForm = document.getElementById("form-login");
 
@@ -23,7 +23,7 @@ loginForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const formData = {
     email: document.getElementById("email").value.trim().toLowerCase(),
-    senha: document.getElementById("senha").value.trim(),
+    senha: document.getElementById("senha").value,
   };
 
   if (!formData.email || !formData.senha) {
@@ -48,8 +48,7 @@ loginForm.addEventListener("submit", async (event) => {
       // Redirecionar para a página de chamados
       window.location.href = "chamados.html";
     } else {
-      const errorData = await resultado.json();
-      alert(`Erro ao fazer login: ${errorData.message}`);
+      alert(`Erro ao fazer login: ${resultadoData.message}`);
     }
   } catch (error) {
     console.error("Erro ao enviar os dados:", error);

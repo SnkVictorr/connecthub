@@ -3,23 +3,14 @@ const chamadosService = require("../services/chamadoService");
 const AppError = require("../errors/AppError");
 
 const criarChamado = asyncHandler(async (req, res) => {
-  console.log("req.body:", req.body);
+  
   const { titulo, descricao, prioridade, progresso } = req.body;
   const usuarioId = req.usuario.id;
 
   if (!titulo || !descricao || !prioridade || !progresso) {
     throw new AppError("Todos os campos são obrigatórios.", 400);
   }
-  console.log(
-    "ChamadoRepository - criarChamado chamado com os seguintes parâmetros:",
-    {
-      titulo,
-      descricao,
-      prioridade,
-      progresso,
-      usuarioId,
-    },
-  );
+  
   const chamadoId = await chamadosService.criarChamado(
     titulo,
     descricao,
@@ -46,7 +37,7 @@ const buscarPorPesquisa = asyncHandler(async (req, res) => {
   const { pesquisa } = req.query;
   const chamados = await chamadosService.buscarPorPesquisa(usuarioId, pesquisa);
 
-  if(!chamados) {
+  if (!chamados) {
     throw new AppError("Nenhum chamado encontrado.", 404);
   }
   res.status(200).json(chamados);
@@ -54,9 +45,11 @@ const buscarPorPesquisa = asyncHandler(async (req, res) => {
 
 const atualizarChamado = asyncHandler(async (req, res) => {
   const chamadoId = req.params.id;
+  const usuarioId = req.usuario.id;
   const { progresso } = req.body;
   const resultado = await chamadosService.atualizarChamado(
     chamadoId,
+    usuarioId,
     progresso,
   );
 

@@ -16,7 +16,7 @@ router.post(
 
 router.get("/", chamadosController.buscarChamadosPorUsuario);
 
-router.get("/", chamadosController.buscarPorPesquisa);
+// router.get("/q", chamadosController.buscarPorPesquisa);
 
 router.put("/:id", chamadosController.atualizarChamado);
 

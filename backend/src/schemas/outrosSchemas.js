@@ -1,3 +1,5 @@
+const { z } = require("zod");
+
 const outrosSchemas = z.object({
   //default() define um valor padrão caso o usuário não forneça um valor para a propriedade.
   page: z.coerce.number().default(1),

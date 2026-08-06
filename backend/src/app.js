@@ -19,6 +19,8 @@ const errorMiddleware = require("./middlewares/errorMiddleware");
 
 const requestLogger = require("./middlewares/requestLoggerMiddleware");
 
+
+
 const app = express();
 const PORT = process.env.PORT || 8080;
 const apiLimiter = require("./middlewares/rateLimitMiddleware").apiLimiter;
@@ -42,9 +44,8 @@ app.use(
 
 app.use(requestLogger);
 
-// // API LIMITER
-// app.use(apiLimiter);
-
+// API LIMITER
+app.use(apiLimiter);
 // Middleware para analisar o corpo da requisição como JSON. Ele converte o corpo da requisição em um objeto JavaScript acessível através de req.body.
 app.use(express.json());
 

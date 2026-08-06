@@ -22,14 +22,10 @@ const errorMiddleware = (err, req, res, next) => {
   //   method: req.method,
   // });
 
-
   // PROD
   logger.error(err);
 
-
-  res
-    .status(status)
-    .json({ message: err.message || "Erro interno do servidor" });
+  res.status(status).json({ message });
 };
 
 module.exports = errorMiddleware;

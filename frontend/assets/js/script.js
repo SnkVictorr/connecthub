@@ -1,10 +1,10 @@
 import { apiFetch } from "./api.js";
-import { obterAccessToken, obterUsuarioId } from "./auth.js";
+import { obterUsuarioId } from "./auth.js";
 
-// if (obterAccessToken() === null) {
-//   alert("Você não está logado. Redirecionando para a página de login.");
-//   window.location.href = "index.html";
-// }
+if (obterUsuarioId() === null) {
+  alert("Você não está logado. Redirecionando para a página de login.");
+  window.location.href = "index.html";
+}
 
 const userNameElement = document.getElementById("user-name");
 const form = document.getElementById("chamados-form");
@@ -22,11 +22,10 @@ const searchInput = document.getElementById("search-input");
 const usuario = async () => {
   const userData = await apiFetch(`/usuarios/${obterUsuarioId()}`, {
     method: "GET",
-    headers: {
-      Authorization: `Bearer ${obterAccessToken()}`,
-    },
+    headers: {},
   });
   const data = await userData.json();
+  console.log("Dados do usuário obtidos do backend:", data);
   return data;
 };
 
@@ -46,9 +45,6 @@ const filtros = {
 async function getData() {
   const response = await apiFetch("/chamados", {
     method: "GET",
-    headers: {
-      authorization: `Bearer ${obterAccessToken()}`,
-    },
   });
 
   const data = await response.json();
@@ -57,7 +53,7 @@ async function getData() {
 }
 aplicarFiltros();
 
-form.addEventListener("submit", (event) => {
+form.addEventListener("submit", async (event) => {
   event.preventDefault();
   const formData = {
     titulo: document.getElementById("titulo").value.trim(),
@@ -76,14 +72,11 @@ form.addEventListener("submit", (event) => {
     const response = async () => {
       await apiFetch("/chamados", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          authorization: `Bearer ${obterAccessToken()}`,
-        },
         body: JSON.stringify(formData),
       });
     };
-    response();
+
+    const resultado = await response();
   } catch (error) {
     console.error("Erro ao enviar os dados:", error);
     alert("Ocorreu um erro ao enviar os dados. Por favor, tente novamente.");
@@ -178,9 +171,7 @@ buttonProgressoConcluido.addEventListener("click", () => {
 async function removerChamado(id) {
   await apiFetch(`/chamados/${id}`, {
     method: "DELETE",
-    headers: {
-      authorization: `Bearer ${obterAccessToken()}`,
-    },
+    headers: {},
   });
   aplicarFiltros();
 }
@@ -285,7 +276,6 @@ function renderCards(data) {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
-          authorization: `Bearer ${obterAccessToken()}`,
         },
         body: JSON.stringify({ id: item.id, progresso: item.progresso }),
       });

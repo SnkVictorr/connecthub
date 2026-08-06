@@ -45,12 +45,15 @@ body {
   width: 100%;
   z-index: 1;
   border-bottom: 0.1rem solid var(--border-color);
+  gap: 2rem;
 }
 
 .user-info {
   display: flex;
-  align-items: center;
-  gap: 1rem;
+  flex-direction: column;
+  align-items: end;
+  gap: 0.2rem;
+  
 
 }
 
@@ -58,6 +61,7 @@ body {
   font-weight: bold;
   font-size: 14px;
   color: #23da26;
+  text-align: right;
 }
 
 .logout-button {

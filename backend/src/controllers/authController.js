@@ -7,10 +7,8 @@ const login = asyncHandler(async (req, res) => {
   const tokens = await authService.login(email, senha);
   console.log("Tokens gerados:", tokens);
   res.cookie("refreshToken", tokens.refreshToken, {
-    
-    
     httpOnly: true,
-    secure: false, // Defina como true se estiver usando HTTPS
+    secure: process.env.SECURE === "production", // Defina como true se estiver usando HTTPS
     sameSite: "lax", // Ajuste conforme necessário
     maxAge: 7 * 24 * 60 * 60 * 1000, // 7 dias em milissegundos
   });
@@ -21,7 +19,7 @@ const login = asyncHandler(async (req, res) => {
 });
 
 const refreshToken = asyncHandler(async (req, res) => {
-  console.log("Refresh token solicitado");
+  console.log("Refresh token solicitado", req.cookies.refreshToken);
   const refreshToken = req.cookies.refreshToken;
 
   if (!refreshToken) {
@@ -36,13 +34,13 @@ const refreshToken = asyncHandler(async (req, res) => {
 
     {
       httpOnly: true,
-      secure: false, // Defina como true se estiver usando HTTPS
+      secure: process.env.SECURE === "production", // Defina como true se estiver usando HTTPS
       sameSite: "lax", // Ajuste conforme necessário
       maxAge: 7 * 24 * 60 * 60 * 1000, // 7 dias em milissegundos
     },
   );
-
-  res.json({
+  console.log("tokens gerados:", tokens);
+  res.status(200).json({
     accessToken: tokens.accessToken,
     usuarioId: tokens.usuarioId,
   });

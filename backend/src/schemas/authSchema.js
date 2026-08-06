@@ -1,7 +1,7 @@
 const { z } = require("zod");
 
 const authSchema = z.object({
-  email: z.string().email("email inválido").trim().toLowerCase(),
+  email: z.string().trim().email("email inválido").toLowerCase(),
   senha: z
     .string()
     .min(6, "senha é muito curta")
